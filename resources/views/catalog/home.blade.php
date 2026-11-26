@@ -1,0 +1,10 @@
+@extends('catalog.layout')
+@section('title', 'FlowerShop | Hoa tươi cho ngày đặc biệt')
+@section('content')
+<section class="container hero">
+    <div class="hero-text"><span class="kicker">FLOWER FOR EVERY MOMENT</span><h1>Gửi điều chưa nói<br><em>bằng một đóa hoa</em></h1><p>Chọn sắc hoa bạn yêu, gửi một lời chúc ấm áp và làm ngày hôm nay trở nên đáng nhớ hơn.</p><a class="button button-dark" href="{{ route('catalog.index') }}">Khám phá bộ sưu tập <span>→</span></a><div class="hero-note"><span>✿</span> Những đóa hoa được chọn lựa mỗi ngày</div></div>
+    <div class="hero-art" aria-label="Hoa tươi"><div class="hero-ring"></div><span class="bloom bloom-a">✿</span><span class="bloom bloom-b">✿</span><span class="bloom bloom-c">✿</span><span class="leaf leaf-a">❧</span><span class="leaf leaf-b">❧</span><div class="vase"></div><span class="seal">fresh<br>flowers</span></div>
+</section>
+@if($categories->isNotEmpty())<section class="container category-section"><div class="section-head"><div><span class="kicker">TÌM THEO CẢM XÚC</span><h2>Danh mục hoa</h2></div><a class="under-link" href="{{ route('catalog.index') }}">Tất cả danh mục →</a></div><div class="category-grid">@foreach($categories as $category)<a class="category-tile" href="{{ route('catalog.category', $category->id) }}"><span class="category-flower">✿</span><strong>{{ $category->name }}</strong><small>Khám phá bộ sưu tập</small><span class="category-arrow">→</span></a>@endforeach</div></section>@endif
+<section class="container home-products"><div class="section-head"><div><span class="kicker">MẪU HOA ĐƯỢC YÊU THÍCH</span><h2>Chọn một bó thật xinh</h2></div><a class="under-link" href="{{ route('catalog.index') }}">Xem tất cả hoa →</a></div>@if($flowers->isNotEmpty())<div class="product-grid">@foreach($flowers as $flower)@include('catalog.partials.flower-card', ['flower' => $flower])@endforeach</div>@else<div class="empty-state"><span>✿</span><h3>Cửa hàng đang chuẩn bị những mẫu hoa đầu tiên</h3><p>Danh sách hoa sẽ xuất hiện tại đây khi Admin thêm dữ liệu.</p></div>@endif</section>
+@endsection
