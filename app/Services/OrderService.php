@@ -120,6 +120,65 @@ class OrderService
         return $order;
     }
 
+
+    /**
+     * Cancel an order by an employee and restore stock once.
+     */
+    public function cancelByEmployee(Order $order, User $employee, string $reason): Order
+    {
+        return DB::transaction(function () use ($order, $employee, $reason): Order {
+            /** @var Order $lockedOrder */
+            $lockedOrder = Order::query()
+                ->whereKey($order->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            if (! in_array($lockedOrder->status, [
+                Order::STATUS_PENDING,
+                Order::STATUS_CONFIRMED,
+            ], true)) {
+                throw ValidationException::withMessages([
+                    'cancel_reason' => 'Đơn hàng hiện tại không thể hủy.',
+                ]);
+            }
+
+            $items = $lockedOrder->items()
+                ->orderBy('flower_id')
+                ->get();
+
+            $flowerIds = $items
+                ->pluck('flower_id')
+                ->unique()
+                ->values()
+                ->all();
+
+            if ($flowerIds !== []) {
+                $flowers = Flower::query()
+                    ->whereIn('id', $flowerIds)
+                    ->lockForUpdate()
+                    ->get()
+                    ->keyBy('id');
+
+                foreach ($items as $item) {
+                    $flower = $flowers->get($item->flower_id);
+
+                    if ($flower) {
+                        $flower->increment('stock', $item->quantity);
+                    }
+                }
+            }
+
+            $lockedOrder->update([
+                'status' => Order::STATUS_CANCELLED,
+                'cancel_reason' => trim($reason),
+                'cancelled_at' => now(),
+                'cancelled_by' => $employee->id,
+            ]);
+
+            return $lockedOrder->fresh(['items']);
+        });
+    }
+
     /**
      * Cancel an order belonging to the buyer (only when PENDING) and restore stock once.
      */
