@@ -1,0 +1,354 @@
+.employee-page {
+    padding-top: 42px;
+    padding-bottom: 70px;
+}
+
+.employee-hero {
+    margin-bottom: 30px;
+}
+
+.employee-eyebrow {
+    color: #b95f5f;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.employee-title {
+    color: #302925;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(34px, 4vw, 48px);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.employee-subtitle {
+    color: #786f68;
+    font-size: 17px;
+    margin: 0;
+}
+
+.employee-filter {
+    background: #fffdf9;
+    border: 1px solid #e8ded5 !important;
+    border-radius: 18px !important;
+    padding: 24px !important;
+    box-shadow: 0 12px 35px rgba(75, 55, 45, .07);
+}
+
+.employee-filter .form-label {
+    color: #493e38;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.employee-filter .form-control,
+.employee-filter .form-select {
+    min-height: 52px;
+    border: 1px solid #ddd1c7;
+    border-radius: 12px;
+    background: #fff;
+    color: #332d29;
+    box-shadow: none;
+}
+
+.employee-filter .form-control:focus,
+.employee-filter .form-select:focus {
+    border-color: #c46b68;
+    box-shadow: 0 0 0 3px rgba(196, 107, 104, .12);
+}
+
+.employee-btn-primary {
+    min-height: 52px;
+    border: 0;
+    border-radius: 12px;
+    background: #b85f5f;
+    color: #fff;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+.employee-btn-primary:hover {
+    background: #9f4e4e;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.employee-table-card {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e8ded5;
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(75, 55, 45, .07);
+}
+
+.employee-table {
+    margin: 0;
+}
+
+.employee-table thead th {
+    background: #f8f2ec;
+    color: #5b5049;
+    border-bottom: 1px solid #e5d9d0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    padding: 17px 18px;
+    white-space: nowrap;
+}
+
+.employee-table tbody td {
+    padding: 18px;
+    border-color: #eee6df;
+    color: #4d4540;
+    vertical-align: middle;
+}
+
+.employee-table tbody tr {
+    transition: background .18s ease;
+}
+
+.employee-table tbody tr:hover {
+    background: #fffaf6;
+}
+
+.employee-order-code {
+    color: #a95555;
+    font-weight: 800;
+}
+
+.employee-total {
+    color: #302925;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.employee-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.employee-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.employee-status-pending {
+    color: #a86d22;
+    background: #fff3dc;
+}
+
+.employee-status-confirmed {
+    color: #4774a8;
+    background: #eaf2fb;
+}
+
+.employee-status-preparing {
+    color: #8a5eaa;
+    background: #f3eafa;
+}
+
+.employee-status-shipping {
+    color: #347b70;
+    background: #e6f5f1;
+}
+
+.employee-status-completed {
+    color: #4f7d4f;
+    background: #eaf5e8;
+}
+
+.employee-status-cancelled {
+    color: #a24f4f;
+    background: #fbe9e9;
+}
+
+.employee-detail-btn {
+    border: 1px solid #d8c5b9;
+    color: #a95555;
+    background: #fffaf6;
+    border-radius: 10px;
+    padding: 8px 14px;
+    font-weight: 700;
+    transition: .2s ease;
+    text-decoration: none;
+}
+
+.employee-detail-btn:hover {
+    color: #fff;
+    background: #b85f5f;
+    border-color: #b85f5f;
+}
+
+.employee-empty {
+    padding: 55px 20px !important;
+    color: #8a817b !important;
+    font-size: 16px;
+}
+
+.employee-alert {
+    border: 0;
+    border-radius: 14px;
+    margin-bottom: 22px;
+}
+
+.employee-detail-card {
+    background: #fff;
+    border: 1px solid #e8ded5 !important;
+    border-radius: 18px !important;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(75, 55, 45, .07);
+}
+
+.employee-detail-card .card-header {
+    background: #f8f2ec;
+    border-bottom: 1px solid #e8ded5;
+    color: #3d342f;
+    padding: 18px 22px;
+}
+
+.employee-detail-card .card-body {
+    padding: 24px;
+}
+
+.employee-detail-title {
+    color: #302925;
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 38px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.employee-order-code-large {
+    color: #b85f5f;
+    font-weight: 700;
+    letter-spacing: .03em;
+}
+
+.employee-info-row {
+    display: flex;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #eee7e1;
+}
+
+.employee-info-row:last-child {
+    border-bottom: 0;
+}
+
+.employee-info-label {
+    min-width: 125px;
+    color: #81766e;
+    font-weight: 600;
+}
+
+.employee-info-value {
+    color: #3e3732;
+    font-weight: 600;
+}
+
+.employee-action-card {
+    position: sticky;
+    top: 25px;
+}
+
+.employee-current-status {
+    text-align: center;
+    padding: 18px;
+    background: #fffaf6;
+    border: 1px solid #eaded5;
+    border-radius: 14px;
+    margin-bottom: 20px;
+}
+
+.employee-current-status small {
+    display: block;
+    color: #8a7d74;
+    margin-bottom: 8px;
+}
+
+.employee-action-btn {
+    min-height: 50px;
+    width: 100%;
+    border-radius: 11px;
+    font-weight: 700;
+    border: 0;
+}
+
+.employee-cancel-box {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #eaded5;
+}
+
+.employee-cancel-box label {
+    color: #6b5e56;
+    font-weight: 700;
+}
+
+.employee-cancel-box textarea {
+    border: 1px solid #dfd2c9;
+    border-radius: 12px;
+    resize: vertical;
+}
+
+.employee-cancel-box textarea:focus {
+    border-color: #c46b68;
+    box-shadow: 0 0 0 3px rgba(196, 107, 104, .12);
+}
+
+.employee-back-btn {
+    border: 1px solid #d8c5b9;
+    color: #6b5e56;
+    background: #fff;
+    border-radius: 11px;
+    padding: 10px 17px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.employee-back-btn:hover {
+    color: #a95555;
+    border-color: #c99b8f;
+    background: #fffaf6;
+}
+
+@media (max-width: 768px) {
+    .employee-page {
+        padding-top: 28px;
+    }
+
+    .employee-title,
+    .employee-detail-title {
+        font-size: 32px;
+    }
+
+    .employee-table thead th,
+    .employee-table tbody td {
+        padding: 13px 12px;
+    }
+
+    .employee-action-card {
+        position: static;
+    }
+
+    .employee-info-row {
+        display: block;
+    }
+
+    .employee-info-label {
+        margin-bottom: 4px;
+    }
+}
