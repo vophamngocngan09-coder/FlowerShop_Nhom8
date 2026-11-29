@@ -27,7 +27,7 @@ class FlowerCatalogSeeder extends Seeder
                 'description' => 'Bó hồng vàng rạng rỡ gửi lời chúc thành công và nhiều niềm vui.',
                 'price' => 350000,
                 'stock' => 16,
-                'image_path' => 'flowers/graduation-photo-strip.png',
+                'image_path' => 'flowers/products/hong-vang.png',
                 'legacy_name' => 'hong-kem-ngay-tot-nghiep',
             ],
             [
@@ -36,7 +36,7 @@ class FlowerCatalogSeeder extends Seeder
                 'description' => 'Bó baby xanh nhẹ nhàng, tươi trẻ cho ngày tốt nghiệp.',
                 'price' => 280000,
                 'stock' => 20,
-                'image_path' => 'flowers/graduation-photo-strip.png',
+                'image_path' => 'flowers/products/baby-xanh.png',
                 'legacy_name' => 'cuc-tana-tot-nghiep',
             ],
             [
@@ -45,7 +45,7 @@ class FlowerCatalogSeeder extends Seeder
                 'description' => 'Bó cúc tấn trắng vàng trang nhã, hợp với lời chúc khởi đầu mới.',
                 'price' => 300000,
                 'stock' => 15,
-                'image_path' => 'flowers/graduation-photo-strip.png',
+                'image_path' => 'flowers/products/cuc-tan.png',
                 'legacy_name' => 'tulip-cam-rang-ro',
             ],
             [
@@ -54,7 +54,7 @@ class FlowerCatalogSeeder extends Seeder
                 'description' => 'Bó tulip trắng tinh khôi dành tặng người vừa hoàn thành chặng đường học tập.',
                 'price' => 420000,
                 'stock' => 12,
-                'image_path' => 'flowers/graduation-photo-strip.png',
+                'image_path' => 'flowers/products/tulip-trang.png',
                 'legacy_name' => 'cam-chuong-ngay-moi',
             ],
             [
@@ -63,7 +63,7 @@ class FlowerCatalogSeeder extends Seeder
                 'description' => 'Bó hồng đỏ cổ điển thay lời yêu thương chân thành.',
                 'price' => 400000,
                 'stock' => 20,
-                'image_path' => 'flowers/love-photo-strip.png',
+                'image_path' => 'flowers/products/hong-do.png',
                 'legacy_name' => 'hong-do-nong-nan',
             ],
             [
@@ -81,7 +81,7 @@ class FlowerCatalogSeeder extends Seeder
                 'description' => 'Bó baby trắng mềm mại, thuần khiết dành tặng người thương.',
                 'price' => 280000,
                 'stock' => 16,
-                'image_path' => 'flowers/love-photo-strip.png',
+                'image_path' => 'flowers/products/baby-trang.png',
                 'legacy_name' => 'cam-tu-cau-tinh-yeu',
             ],
             [
@@ -90,7 +90,7 @@ class FlowerCatalogSeeder extends Seeder
                 'description' => 'Bó tulip đỏ tươi rực rỡ cho một lời tỏ tình thật đặc biệt.',
                 'price' => 430000,
                 'stock' => 11,
-                'image_path' => 'flowers/love-photo-strip.png',
+                'image_path' => 'flowers/products/tulips-do.png',
                 'legacy_name' => 'tulip-do-yeu-thuong',
             ],
             [
@@ -99,7 +99,7 @@ class FlowerCatalogSeeder extends Seeder
                 'description' => 'Bó hồng tím nổi bật, gửi gắm sự say mê và thủy chung.',
                 'price' => 450000,
                 'stock' => 10,
-                'image_path' => 'flowers/love-photo-strip.png',
+                'image_path' => 'flowers/products/hong-tim.png',
                 'legacy_name' => 'hong-ecuador-do-tham',
             ],
             [
@@ -108,7 +108,7 @@ class FlowerCatalogSeeder extends Seeder
                 'description' => 'Bó hồng kem thanh lịch, dịu dàng cho ngày sinh nhật đáng nhớ.',
                 'price' => 380000,
                 'stock' => 18,
-                'image_path' => 'flowers/birthday-photo-strip.png',
+                'image_path' => 'flowers/products/hong-kem.png',
                 'legacy_name' => 'bo-hong-pastel-ngot-ngao',
             ],
             [
@@ -117,7 +117,7 @@ class FlowerCatalogSeeder extends Seeder
                 'description' => 'Bó hướng dương vàng rực rỡ mang đến lời chúc tuổi mới tươi vui.',
                 'price' => 320000,
                 'stock' => 20,
-                'image_path' => 'flowers/birthday-photo-strip.png',
+                'image_path' => 'flowers/products/huong-duong.png',
                 'legacy_name' => 'huong-duong-toa-nang',
             ],
             [
@@ -126,7 +126,7 @@ class FlowerCatalogSeeder extends Seeder
                 'description' => 'Bó tulip hồng ngọt ngào dành tặng người có sinh nhật đặc biệt.',
                 'price' => 420000,
                 'stock' => 13,
-                'image_path' => 'flowers/birthday-photo-strip.png',
+                'image_path' => 'flowers/products/tulips-hong.png',
                 'legacy_name' => 'tulip-hong-mung-tuoi-moi',
             ],
             [
@@ -135,7 +135,7 @@ class FlowerCatalogSeeder extends Seeder
                 'description' => 'Bó cẩm tú cầu xanh mát dịu, nổi bật và đầy ý nghĩa.',
                 'price' => 450000,
                 'stock' => 12,
-                'image_path' => 'flowers/birthday-photo-strip.png',
+                'image_path' => 'flowers/products/cam-tu-cau-xanh.png',
                 'legacy_name' => 'baby-trang-diu-em',
             ],
             [
@@ -144,7 +144,7 @@ class FlowerCatalogSeeder extends Seeder
                 'description' => 'Bó đồng tiền nhiều sắc màu, tượng trưng cho niềm vui và may mắn.',
                 'price' => 300000,
                 'stock' => 17,
-                'image_path' => 'flowers/birthday-photo-strip.png',
+                'image_path' => 'flowers/products/dong-tien.png',
                 'legacy_name' => 'cam-chuong-ruc-ro',
             ],
             [
@@ -153,7 +153,7 @@ class FlowerCatalogSeeder extends Seeder
                 'description' => 'Chậu lan Mokara vàng tươi sáng, chúc khai trương phát đạt.',
                 'price' => 450000,
                 'stock' => 9,
-                'image_path' => 'flowers/opening-photo-strip.png',
+                'image_path' => 'flowers/products/lan-mokara-vang.png',
                 'legacy_name' => 'ke-hoa-phu-quy',
             ],
             [
@@ -162,7 +162,7 @@ class FlowerCatalogSeeder extends Seeder
                 'description' => 'Chậu lan hồ điệp trang nhã chúc mừng khởi đầu thuận lợi.',
                 'price' => 500000,
                 'stock' => 8,
-                'image_path' => 'flowers/opening-photo-strip.png',
+                'image_path' => 'flowers/products/lan-ho-diep.png',
                 'legacy_name' => 'lan-ho-diep-vuon-xa',
             ],
             [
@@ -171,7 +171,7 @@ class FlowerCatalogSeeder extends Seeder
                 'description' => 'Giỏ đồng tiền đỏ rực rỡ gửi lời chúc may mắn và thành công.',
                 'price' => 350000,
                 'stock' => 10,
-                'image_path' => 'flowers/opening-photo-strip.png',
+                'image_path' => 'flowers/products/dong-tien-do.png',
                 'legacy_name' => 'gio-hoa-khoi-dau',
             ],
             [
@@ -180,7 +180,7 @@ class FlowerCatalogSeeder extends Seeder
                 'description' => 'Chậu hồng môn đỏ nổi bật, phù hợp mừng cửa hàng hoặc công ty mới.',
                 'price' => 420000,
                 'stock' => 7,
-                'image_path' => 'flowers/opening-photo-strip.png',
+                'image_path' => 'flowers/products/hong-mon-do.png',
                 'legacy_name' => 'ke-hoa-dai-cat',
             ],
             [
@@ -189,7 +189,7 @@ class FlowerCatalogSeeder extends Seeder
                 'description' => 'Kệ ly vàng sang trọng gửi lời chúc thịnh vượng, phát triển bền lâu.',
                 'price' => 450000,
                 'stock' => 6,
-                'image_path' => 'flowers/opening-photo-strip.png',
+                'image_path' => 'flowers/products/ly-vang.png',
                 'legacy_name' => 'lan-vang-thinh-vuong',
             ]
         ];

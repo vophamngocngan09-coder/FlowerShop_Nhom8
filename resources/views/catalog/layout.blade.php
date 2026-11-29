@@ -46,6 +46,12 @@
                         @if(auth()->user()->isBuyer())
                             <a href="{{ route('orders.index') }}">Đơn hàng của tôi</a>
                         @endif
+                        @if(auth()->user()->role === 'employee')
+                            <a href="{{ route('employee.orders.index') }}">Quản lý đơn hàng</a>
+                        @endif
+                        @if(auth()->user()->isAdmin())
+                            <a href="{{ route('admin.dashboard') }}">Trang quản trị</a>
+                        @endif
                         <form method="POST" action="{{ route('logout') }}">
                             @csrf
                             <button type="submit" class="header-logout-btn">Đăng xuất</button>
