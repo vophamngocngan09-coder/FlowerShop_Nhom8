@@ -5,4 +5,15 @@
 
 .flower-photo-panel{display:block;height:100%;max-width:100%;aspect-ratio:3/5;background-repeat:no-repeat}.detail-photo-panel{height:100%;max-width:100%;aspect-ratio:3/5;background-repeat:no-repeat}
 
-[hidden]{display:none!important}.pagination-wrap .pagination{flex-wrap:wrap;gap:5px}.pagination-wrap .page-link{color:#594e45}.pagination-wrap .active>.page-link{background:#594e45;border-color:#594e45;color:white}.pagination-wrap nav>div:first-child{display:none}.pagination-wrap nav>div:last-child{display:flex!important;flex-wrap:wrap;justify-content:center}.buy-placeholder input{max-width:120px}.filter-card .form-control,.filter-card .form-select{font-size:13px}.flower-info h3{white-space:normal}.filter-card label{font-size:12px}
+[hidden]{display:none!important}
+nav[aria-label="Pagination Navigation"] svg,.pagination svg{width:18px!important;height:18px!important;max-width:18px;max-height:18px;flex-shrink:0;display:inline-block;vertical-align:middle}
+nav[aria-label="Pagination Navigation"]{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+nav[aria-label="Pagination Navigation"]>div:first-child{display:none}
+nav[aria-label="Pagination Navigation"]>div:last-child{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;width:100%}
+nav[aria-label="Pagination Navigation"]>div:last-child>div:first-child p{margin:0;font-size:13px;color:#786f68}
+nav[aria-label="Pagination Navigation"]>div:last-child>div:last-child>span{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px}
+nav[aria-label="Pagination Navigation"] a,nav[aria-label="Pagination Navigation"] span[aria-current="page"]>span,nav[aria-label="Pagination Navigation"] span[aria-disabled="true"]>span{display:inline-flex;align-items:center;justify-content:center;min-width:36px;height:36px;padding:0 10px;border:1px solid #e2d8cf;border-radius:8px;font-size:13px;font-weight:500;line-height:1;background:#fff;color:#4d443d;text-decoration:none}
+nav[aria-label="Pagination Navigation"] a:hover{border-color:#b86463;color:#b86463;background:#fdf8f5}
+nav[aria-label="Pagination Navigation"] span[aria-current="page"]>span{background:#b85f5f;border-color:#b85f5f;color:#fff;font-weight:600}
+nav[aria-label="Pagination Navigation"] span[aria-disabled="true"]>span{opacity:.5;cursor:not-allowed;background:#f8f5f0}
+.pagination-wrap .pagination{flex-wrap:wrap;gap:5px}.pagination-wrap .page-link{color:#594e45}.pagination-wrap .active>.page-link{background:#594e45;border-color:#594e45;color:white}.pagination-wrap nav>div:first-child{display:none}.pagination-wrap nav>div:last-child{display:flex!important;flex-wrap:wrap;justify-content:center}.buy-placeholder input{max-width:120px}.filter-card .form-control,.filter-card .form-select{font-size:13px}.flower-info h3{white-space:normal}.filter-card label{font-size:12px}

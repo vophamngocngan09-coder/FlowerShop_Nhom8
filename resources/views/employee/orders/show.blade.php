@@ -64,7 +64,7 @@
                                         {{ $item->flower_name }}
                                     </td>
 
-                                    <td>
+                                    <td class="text-nowrap">
                                         {{ number_format($item->unit_price, 0, ',', '.') }} đ
                                     </td>
 
@@ -72,7 +72,7 @@
                                         {{ $item->quantity }}
                                     </td>
 
-                                    <td>
+                                    <td class="employee-total">
                                         {{ number_format($item->subtotal, 0, ',', '.') }} đ
                                     </td>
                                 </tr>
@@ -85,7 +85,7 @@
                                     Tổng cộng:
                                 </th>
 
-                                <th>
+                                <th class="employee-total">
                                     {{ number_format($order->total, 0, ',', '.') }} đ
                                 </th>
                             </tr>

@@ -35,27 +35,27 @@
 
     <div class="admin-card">
         <div class="table-responsive">
-            <table class="table admin-table">
+            <table class="table admin-table admin-categories-table">
                 <thead>
                     <tr>
                         <th>ID</th>
                         <th>Tên danh mục</th>
                         <th>Số sản phẩm</th>
                         <th>Trạng thái</th>
-                        <th class="text-end">Thao tác</th>
+                        <th class="text-end admin-actions-cell">Thao tác</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($categories as $category)
                         <tr>
-                            <td>#{{ $category->id }}</td>
-                            <td>
+                            <td class="text-nowrap">#{{ $category->id }}</td>
+                            <td class="admin-name-cell">
                                 <div class="fw-semibold">{{ $category->name }}</div>
                                 @if($category->description)
                                     <small class="text-muted">{{ \Illuminate\Support\Str::limit($category->description, 70) }}</small>
                                 @endif
                             </td>
-                            <td>{{ $category->flowers_count }}</td>
+                            <td class="text-nowrap">{{ $category->flowers_count }}</td>
                             <td>
                                 @if($category->status === \App\Models\Category::STATUS_ACTIVE)
                                     <span class="admin-badge admin-badge-active">Hiển thị</span>
@@ -63,13 +63,13 @@
                                     <span class="admin-badge admin-badge-inactive">Đang ẩn</span>
                                 @endif
                             </td>
-                            <td class="text-end">
-                                <div class="d-inline-flex flex-wrap gap-1 justify-content-end">
-                                    <a href="{{ route('admin.categories.edit', $category) }}" class="btn btn-sm btn-outline-secondary">Sửa</a>
+                            <td class="text-end admin-actions-cell">
+                                <div class="admin-action-group">
+                                    <a href="{{ route('admin.categories.edit', $category) }}" class="btn btn-outline-secondary admin-action-btn">Sửa</a>
                                     <form method="POST" action="{{ route('admin.categories.toggle-status', $category) }}">
                                         @csrf
                                         @method('PATCH')
-                                        <button type="submit" class="btn btn-sm {{ $category->status === \App\Models\Category::STATUS_ACTIVE ? 'btn-outline-warning' : 'btn-outline-success' }}">
+                                        <button type="submit" class="btn {{ $category->status === \App\Models\Category::STATUS_ACTIVE ? 'btn-outline-warning' : 'btn-outline-success' }} admin-action-btn">
                                             {{ $category->status === \App\Models\Category::STATUS_ACTIVE ? 'Ẩn' : 'Hiển thị' }}
                                         </button>
                                     </form>
@@ -77,8 +77,10 @@
                                         <form method="POST" action="{{ route('admin.categories.destroy', $category) }}" onsubmit="return confirm('Xác nhận xóa danh mục này?');">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                                            <button type="submit" class="btn btn-outline-danger admin-action-btn">Xóa</button>
                                         </form>
+                                    @else
+                                        <button type="button" class="btn btn-outline-secondary admin-action-btn" disabled title="Không thể xóa vì danh mục đang có sản phẩm tham chiếu">Xóa</button>
                                     @endif
                                 </div>
                             </td>

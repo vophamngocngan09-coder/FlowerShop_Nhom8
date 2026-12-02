@@ -33,16 +33,16 @@
                             @foreach($order->items as $item)
                                 <tr>
                                     <td>{{ $item->flower_name }}</td>
-                                    <td>{{ number_format((float) $item->unit_price, 0, ',', '.') }} đ</td>
+                                    <td class="admin-currency">{{ number_format((float) $item->unit_price, 0, ',', '.') }} đ</td>
                                     <td>{{ $item->quantity }}</td>
-                                    <td class="text-end">{{ number_format((float) $item->subtotal, 0, ',', '.') }} đ</td>
+                                    <td class="text-end admin-currency">{{ number_format((float) $item->subtotal, 0, ',', '.') }} đ</td>
                                 </tr>
                             @endforeach
                         </tbody>
                         <tfoot>
                             <tr>
                                 <th colspan="3" class="text-end">Tổng cộng:</th>
-                                <th class="text-end text-danger">{{ number_format((float) $order->total, 0, ',', '.') }} đ</th>
+                                <th class="text-end text-danger admin-currency">{{ number_format((float) $order->total, 0, ',', '.') }} đ</th>
                             </tr>
                         </tfoot>
                     </table>

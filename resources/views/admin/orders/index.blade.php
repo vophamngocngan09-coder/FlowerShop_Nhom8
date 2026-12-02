@@ -37,7 +37,7 @@
 
     <div class="admin-card">
         <div class="table-responsive">
-            <table class="table admin-table">
+            <table class="table admin-table admin-orders-table">
                 <thead>
                     <tr>
                         <th>Mã đơn</th>
@@ -46,28 +46,28 @@
                         <th>Tổng tiền</th>
                         <th>Trạng thái</th>
                         <th>Ngày đặt</th>
-                        <th class="text-end">Thao tác</th>
+                        <th class="text-end admin-actions-cell">Thao tác</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($orders as $order)
                         <tr>
-                            <td><strong>{{ $order->order_code }}</strong></td>
-                            <td>
-                                <div>{{ $order->user?->name ?? 'Khách hàng' }}</div>
+                            <td><span class="admin-order-code">{{ $order->order_code }}</span></td>
+                            <td class="admin-name-cell">
+                                <div class="fw-medium">{{ $order->user?->name ?? 'Khách hàng' }}</div>
                                 <small class="text-muted">{{ $order->user?->email }}</small>
                             </td>
-                            <td>
-                                <div>{{ $order->recipient_name }}</div>
-                                <small class="text-muted">{{ $order->phone }}</small>
+                            <td class="admin-name-cell">
+                                <div class="fw-medium">{{ $order->recipient_name }}</div>
+                                <small class="text-muted text-nowrap">{{ $order->phone }}</small>
                             </td>
-                            <td class="fw-semibold">{{ number_format((float) $order->total, 0, ',', '.') }} đ</td>
+                            <td class="fw-semibold admin-currency">{{ number_format((float) $order->total, 0, ',', '.') }} đ</td>
                             <td>
-                                <span class="badge bg-light text-dark border">{{ $order->statusLabel() }}</span>
+                                <span class="badge bg-light text-dark border text-nowrap">{{ $order->statusLabel() }}</span>
                             </td>
-                            <td>{{ $order->created_at?->format('d/m/Y H:i') }}</td>
-                            <td class="text-end">
-                                <a href="{{ route('admin.orders.show', $order) }}" class="btn btn-sm btn-outline-secondary">Chi tiết</a>
+                            <td class="admin-date-cell">{{ $order->created_at?->format('d/m/Y H:i') }}</td>
+                            <td class="text-end admin-actions-cell">
+                                <a href="{{ route('admin.orders.show', $order) }}" class="btn btn-outline-secondary admin-action-btn">Chi tiết</a>
                             </td>
                         </tr>
                     @empty

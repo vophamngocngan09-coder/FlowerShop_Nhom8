@@ -41,87 +41,83 @@
         </div>
     </div>
 
-    <div class="row g-4">
-        <div class="col-lg-7">
-            <div class="admin-card">
-                <div class="admin-card-header">
-                    <h2>Đơn hàng mới nhất</h2>
-                    <a href="{{ route('admin.orders.index') }}" class="btn btn-sm btn-outline-secondary">Xem tất cả</a>
-                </div>
-                <div class="table-responsive">
-                    <table class="table admin-table">
-                        <thead>
+    <div class="admin-dashboard-grid">
+        <div class="admin-card mb-0">
+            <div class="admin-card-header">
+                <h2>Đơn hàng mới nhất</h2>
+                <a href="{{ route('admin.orders.index') }}" class="btn btn-outline-secondary admin-action-btn">Xem tất cả</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table admin-table admin-dashboard-orders-table">
+                    <thead>
+                        <tr>
+                            <th>Mã đơn</th>
+                            <th>Khách nhận</th>
+                            <th>Tổng tiền</th>
+                            <th>Trạng thái</th>
+                            <th class="text-end admin-actions-cell"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($recentOrders as $order)
                             <tr>
-                                <th>Mã đơn</th>
-                                <th>Khách nhận</th>
-                                <th>Tổng tiền</th>
-                                <th>Trạng thái</th>
-                                <th></th>
+                                <td><span class="admin-order-code">{{ $order->order_code }}</span></td>
+                                <td class="admin-name-cell">{{ $order->recipient_name }}</td>
+                                <td class="admin-currency">{{ number_format((float) $order->total, 0, ',', '.') }} đ</td>
+                                <td><span class="badge bg-light text-dark border text-nowrap">{{ $order->statusLabel() }}</span></td>
+                                <td class="text-end admin-actions-cell">
+                                    <a href="{{ route('admin.orders.show', $order) }}" class="btn btn-outline-secondary admin-action-btn">Chi tiết</a>
+                                </td>
                             </tr>
-                        </thead>
-                        <tbody>
-                            @forelse($recentOrders as $order)
-                                <tr>
-                                    <td><strong>{{ $order->order_code }}</strong></td>
-                                    <td>{{ $order->recipient_name }}</td>
-                                    <td>{{ number_format((float) $order->total, 0, ',', '.') }} đ</td>
-                                    <td><span class="badge bg-light text-dark border">{{ $order->statusLabel() }}</span></td>
-                                    <td class="text-end">
-                                        <a href="{{ route('admin.orders.show', $order) }}" class="btn btn-sm btn-outline-secondary">Chi tiết</a>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="5" class="text-center text-muted py-4">Chưa có đơn hàng nào.</td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
-                </div>
+                        @empty
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">Chưa có đơn hàng nào.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
             </div>
         </div>
 
-        <div class="col-lg-5">
-            <div class="admin-card">
-                <div class="admin-card-header">
-                    <h2>Cảnh báo tồn kho thấp</h2>
-                    <a href="{{ route('admin.flowers.index') }}" class="btn btn-sm btn-outline-secondary">Quản lý kho</a>
-                </div>
-                <div class="table-responsive">
-                    <table class="table admin-table">
-                        <thead>
+        <div class="admin-card mb-0">
+            <div class="admin-card-header">
+                <h2>Cảnh báo tồn kho thấp</h2>
+                <a href="{{ route('admin.flowers.index') }}" class="btn btn-outline-secondary admin-action-btn">Quản lý kho</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table admin-table admin-dashboard-stock-table">
+                    <thead>
+                        <tr>
+                            <th>Sản phẩm</th>
+                            <th>Tồn kho</th>
+                            <th class="text-end admin-actions-cell"></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($lowStockFlowers as $flower)
                             <tr>
-                                <th>Sản phẩm</th>
-                                <th>Tồn kho</th>
-                                <th></th>
+                                <td class="admin-name-cell">
+                                    <div class="fw-semibold">{{ $flower->name }}</div>
+                                    <small class="text-muted">{{ $flower->category?->name ?? 'Không danh mục' }}</small>
+                                </td>
+                                <td class="text-nowrap">
+                                    @if($flower->stock <= 0)
+                                        <span class="admin-badge admin-badge-locked">Hết hàng (0)</span>
+                                    @else
+                                        <span class="badge bg-warning-subtle text-dark border">Còn {{ $flower->stock }}</span>
+                                    @endif
+                                </td>
+                                <td class="text-end admin-actions-cell">
+                                    <a href="{{ route('admin.flowers.edit', $flower) }}" class="btn btn-outline-secondary admin-action-btn">Cập nhật</a>
+                                </td>
                             </tr>
-                        </thead>
-                        <tbody>
-                            @forelse($lowStockFlowers as $flower)
-                                <tr>
-                                    <td>
-                                        <div class="fw-semibold">{{ $flower->name }}</div>
-                                        <small class="text-muted">{{ $flower->category?->name ?? 'Không danh mục' }}</small>
-                                    </td>
-                                    <td>
-                                        @if($flower->stock <= 0)
-                                            <span class="admin-badge admin-badge-locked">Hết hàng (0)</span>
-                                        @else
-                                            <span class="badge bg-warning-subtle text-dark border">Còn {{ $flower->stock }}</span>
-                                        @endif
-                                    </td>
-                                    <td class="text-end">
-                                        <a href="{{ route('admin.flowers.edit', $flower) }}" class="btn btn-sm btn-outline-secondary">Cập nhật</a>
-                                    </td>
-                                </tr>
-                            @empty
-                                <tr>
-                                    <td colspan="3" class="text-center text-muted py-4">Tất cả sản phẩm đều còn đủ hàng.</td>
-                                </tr>
-                            @endforelse
-                        </tbody>
-                    </table>
-                </div>
+                        @empty
+                            <tr>
+                                <td colspan="3" class="text-center text-muted py-4">Tất cả sản phẩm đều còn đủ hàng.</td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
