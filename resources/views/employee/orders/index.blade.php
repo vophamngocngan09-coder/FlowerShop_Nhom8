@@ -60,7 +60,7 @@
         <div class="card-body p-0">
 
             <div class="table-responsive">
-                <table class="table align-middle employee-table">
+                <table class="table align-middle employee-table employee-orders-table">
 
                     <thead>
                         <tr>
@@ -70,7 +70,7 @@
                             <th>Tổng tiền</th>
                             <th>Trạng thái</th>
                             <th>Ngày đặt</th>
-                            <th></th>
+                            <th class="text-end employee-actions-cell"></th>
                         </tr>
                     </thead>
 
@@ -81,15 +81,15 @@
                                     <span class="employee-order-code">{{ $order->order_code }}</span>
                                 </td>
 
-                                <td>
+                                <td class="employee-name-cell">
                                     {{ $order->recipient_name }}
                                 </td>
 
-                                <td>
+                                <td class="text-nowrap">
                                     {{ $order->phone }}
                                 </td>
 
-                                <td>
+                                <td class="employee-total">
                                     {{ number_format($order->total, 0, ',', '.') }} đ
                                 </td>
 
@@ -97,11 +97,11 @@
                                     <span class="employee-status employee-status-{{ strtolower($order->status) }}">{{ $order->statusLabel() }}</span>
                                 </td>
 
-                                <td>
+                                <td class="employee-date-cell">
                                     {{ $order->created_at?->format('d/m/Y H:i') }}
                                 </td>
 
-                                <td>
+                                <td class="text-end employee-actions-cell">
                                     <a
                                         href="{{ route('employee.orders.show', $order) }}"
                                         class="employee-detail-btn"

@@ -44,20 +44,20 @@
 
     <div class="admin-card">
         <div class="table-responsive">
-            <table class="table admin-table">
+            <table class="table admin-table admin-users-table">
                 <thead>
                     <tr>
                         <th>Tài khoản</th>
                         <th>Liên hệ</th>
                         <th>Vai trò</th>
                         <th>Trạng thái</th>
-                        <th class="text-end">Thao tác</th>
+                        <th class="text-end admin-actions-cell">Thao tác</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse($users as $account)
                         <tr>
-                            <td>
+                            <td class="admin-name-cell">
                                 <div class="fw-semibold">
                                     {{ $account->name }}
                                     @if(auth()->id() === $account->id)
@@ -87,14 +87,14 @@
                                     <span class="admin-badge admin-badge-locked">Đã khóa</span>
                                 @endif
                             </td>
-                            <td class="text-end">
-                                <div class="d-inline-flex flex-wrap gap-1 justify-content-end">
-                                    <a href="{{ route('admin.users.edit', $account) }}" class="btn btn-sm btn-outline-secondary">Sửa / Phân quyền</a>
+                            <td class="text-end admin-actions-cell">
+                                <div class="admin-action-group">
+                                    <a href="{{ route('admin.users.edit', $account) }}" class="btn btn-outline-secondary admin-action-btn">Sửa / Phân quyền</a>
                                     @if(auth()->id() !== $account->id)
                                         <form method="POST" action="{{ route('admin.users.toggle-status', $account) }}">
                                             @csrf
                                             @method('PATCH')
-                                            <button type="submit" class="btn btn-sm {{ $account->isActive() ? 'btn-outline-danger' : 'btn-outline-success' }}">
+                                            <button type="submit" class="btn {{ $account->isActive() ? 'btn-outline-danger' : 'btn-outline-success' }} admin-action-btn">
                                                 {{ $account->isActive() ? 'Khóa' : 'Mở khóa' }}
                                             </button>
                                         </form>

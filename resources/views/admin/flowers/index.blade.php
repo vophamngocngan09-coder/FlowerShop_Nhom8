@@ -55,7 +55,7 @@
 
     <div class="admin-card">
         <div class="table-responsive">
-            <table class="table admin-table">
+            <table class="table admin-table admin-flowers-table">
                 <thead>
                     <tr>
                         <th>Sản phẩm</th>
@@ -63,7 +63,7 @@
                         <th>Giá bán</th>
                         <th>Tồn kho</th>
                         <th>Trạng thái</th>
-                        <th class="text-end">Thao tác</th>
+                        <th class="text-end admin-actions-cell">Thao tác</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -77,7 +77,7 @@
                             $hasOrders = in_array($flower->id, $flowerIdsWithOrders, true);
                         @endphp
                         <tr>
-                            <td>
+                            <td class="admin-product-cell">
                                 <div class="d-flex align-items-center gap-3">
                                     @if($imageUrl)
                                         <img src="{{ $imageUrl }}" alt="{{ $flower->name }}" class="admin-thumb" onerror="this.style.display='none'">
@@ -90,13 +90,13 @@
                                     </div>
                                 </div>
                             </td>
-                            <td>
+                            <td class="admin-name-cell">
                                 {{ $flower->category?->name ?? 'Chưa phân loại' }}
                                 @if($flower->category && $flower->category->status !== \App\Models\Category::STATUS_ACTIVE)
                                     <div><small class="text-danger">(Danh mục đang ẩn)</small></div>
                                 @endif
                             </td>
-                            <td class="fw-semibold">{{ number_format((float) $flower->price, 0, ',', '.') }} đ</td>
+                            <td class="fw-semibold admin-currency">{{ number_format((float) $flower->price, 0, ',', '.') }} đ</td>
                             <td>
                                 <form method="POST" action="{{ route('admin.flowers.stock', $flower) }}" class="admin-stock-form">
                                     @csrf
@@ -111,7 +111,7 @@
                                         aria-label="Tồn kho {{ $flower->name }}"
                                         required
                                     >
-                                    <button type="submit" class="btn btn-sm btn-outline-primary">Lưu</button>
+                                    <button type="submit" class="btn btn-outline-primary admin-action-btn">Lưu</button>
                                 </form>
                             </td>
                             <td>
@@ -121,14 +121,14 @@
                                     <span class="admin-badge admin-badge-inactive">Ngừng bán</span>
                                 @endif
                             </td>
-                            <td class="text-end">
-                                <div class="d-inline-flex flex-wrap gap-1 justify-content-end">
-                                    <a href="{{ route('admin.flowers.show', $flower) }}" class="btn btn-sm btn-outline-secondary">Xem</a>
-                                    <a href="{{ route('admin.flowers.edit', $flower) }}" class="btn btn-sm btn-outline-secondary">Sửa</a>
+                            <td class="text-end admin-actions-cell">
+                                <div class="admin-action-group">
+                                    <a href="{{ route('admin.flowers.show', $flower) }}" class="btn btn-outline-secondary admin-action-btn">Xem</a>
+                                    <a href="{{ route('admin.flowers.edit', $flower) }}" class="btn btn-outline-secondary admin-action-btn">Sửa</a>
                                     <form method="POST" action="{{ route('admin.flowers.toggle-status', $flower) }}">
                                         @csrf
                                         @method('PATCH')
-                                        <button type="submit" class="btn btn-sm {{ $flower->status === \App\Models\Flower::STATUS_ACTIVE ? 'btn-outline-warning' : 'btn-outline-success' }}">
+                                        <button type="submit" class="btn {{ $flower->status === \App\Models\Flower::STATUS_ACTIVE ? 'btn-outline-warning' : 'btn-outline-success' }} admin-action-btn">
                                             {{ $flower->status === \App\Models\Flower::STATUS_ACTIVE ? 'Ngừng bán' : 'Mở bán' }}
                                         </button>
                                     </form>
@@ -136,8 +136,10 @@
                                         <form method="POST" action="{{ route('admin.flowers.destroy', $flower) }}" onsubmit="return confirm('Xác nhận xóa sản phẩm này?');">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="btn btn-sm btn-outline-danger">Xóa</button>
+                                            <button type="submit" class="btn btn-outline-danger admin-action-btn">Xóa</button>
                                         </form>
+                                    @else
+                                        <button type="button" class="btn btn-outline-secondary admin-action-btn" disabled title="Sản phẩm đã phát sinh đơn hàng, không thể xóa">Xóa</button>
                                     @endif
                                 </div>
                             </td>

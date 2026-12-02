@@ -115,9 +115,30 @@
     background: #fffaf6;
 }
 
+.employee-orders-table {
+    min-width: 820px;
+}
+
 .employee-order-code {
     color: #a95555;
     font-weight: 800;
+    white-space: nowrap;
+    display: inline-block;
+}
+
+.employee-name-cell {
+    min-width: 155px;
+    word-break: normal;
+    overflow-wrap: normal;
+}
+
+.employee-date-cell {
+    white-space: nowrap;
+}
+
+.employee-actions-cell {
+    white-space: nowrap;
+    padding-right: 18px !important;
 }
 
 .employee-total {
@@ -176,6 +197,8 @@
 }
 
 .employee-detail-btn {
+    display: inline-block;
+    white-space: nowrap;
     border: 1px solid #d8c5b9;
     color: #a95555;
     background: #fffaf6;
